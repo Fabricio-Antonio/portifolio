@@ -102,7 +102,7 @@ export function AWSCertifications() {
           {certifications.map((cert, i) => (
             <div
               key={cert.name}
-              className="aws-cert-badge group relative cursor-default"
+              className="aws-cert-badge group relative cursor-default w-[128px] sm:w-[160px]"
               role="listitem"
               style={{ transformOrigin: "center center" } as React.CSSProperties}
             >
