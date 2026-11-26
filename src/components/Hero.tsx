@@ -58,13 +58,14 @@ export function Hero() {
       id="inicio"
       className="relative min-h-[82svh] flex items-center justify-center scroll-mt-24 pt-28 pb-16 sm:py-24"
     >
-      <div className="mx-auto max-w-5xl w-full px-4 sm:px-6">
+      <div className="mx-auto max-w-5xl w-full px-8 sm:px-6">
         <div className="flex flex-col-reverse md:flex-row items-center md:items-start justify-between gap-10 md:gap-14">
           
           {/* Main Info */}
           <div className="flex-1 text-center md:text-left">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-foreground leading-[1.15] mb-3 flex flex-col items-center md:items-start justify-center md:justify-start gap-x-3 gap-y-1">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-foreground leading-[1.15] mb-3 flex flex-col items-stretch md:items-start justify-center md:justify-start gap-x-3 gap-y-1 w-full">
               <MultiLineTypewriter
+                align="center"
                 lines={[
                   { 
                     text: "Você traz a ideia, ", 
@@ -83,7 +84,7 @@ export function Hero() {
               />
             </h1>
 
-            <p className="text-muted text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
+            <p className="text-muted text-base sm:text-lg leading-relaxed max-w-2xl mb-8 mx-auto">
               {t.hero.description}
             </p>
 
