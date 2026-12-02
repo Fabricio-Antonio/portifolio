@@ -17,6 +17,7 @@ interface MultiLineTypewriterProps {
   paused?: boolean;
   className?: string;
   playOnce?: boolean;
+  align?: "start" | "center" | "end";
 }
 
 function createRandom(seed: number) {
@@ -57,6 +58,7 @@ export default function MultiLineTypewriter({
   paused = false,
   className,
   playOnce = true,
+  align = "start",
 }: MultiLineTypewriterProps) {
   const [screenLines, setScreenLines] = useState<string[]>([]);
   const [currentLineIndex, setCurrentLineIndex] = useState(0);
@@ -205,7 +207,12 @@ export default function MultiLineTypewriter({
     <div
       ref={containerRef}
       className={cn(
-        "inline-flex flex-col items-start justify-items-start whitespace-pre leading-[1.15]",
+        "flex flex-col w-full",
+        align === "center" && "items-center",
+        align === "end" && "items-end",
+        align === "start" && "items-start",
+        "md:items-start",
+        "whitespace-pre leading-[1.15]",
         className
       )}
     >
@@ -216,7 +223,14 @@ export default function MultiLineTypewriter({
         {lines.map((l) => l.text).join(" ")}
       </span>
       <motion.div
-        className="inline-flex flex-col items-start justify-items-start whitespace-pre"
+        className={cn(
+          "flex flex-col w-full",
+          align === "center" && "items-center",
+          align === "end" && "items-end",
+          align === "start" && "items-start",
+          "md:items-start",
+          "whitespace-pre"
+        )}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
@@ -225,7 +239,11 @@ export default function MultiLineTypewriter({
           <span
             key={index}
             className={cn(
-              "relative inline-flex items-baseline",
+              "relative w-full flex",
+              align === "center" && "justify-center",
+              align === "end" && "justify-end",
+              align === "start" && "justify-start",
+              "md:justify-start",
               line.className
             )}
           >
